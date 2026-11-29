@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEURAL MATRIX // Deep Learning Playground</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar -->
+    <header id="top-bar">
+      <div class="brand">
+        <span class="brain-pulse"></span>
+        <div class="titles">
+          <h1>NEURAL MATRIX</h1>
+          <span class="sub">DEEP LEARNING PLAYGROUND & DECISION BOUNDARY ENGINE</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="btn-train-toggle" class="btn primary-btn">▶ START TRAINING</button>
+        <button id="btn-step" class="btn secondary-btn">⏭ STEP EPOCH</button>
+        <button id="btn-reset" class="btn danger-btn">↺ RESET WEIGHTS</button>
+        <button id="btn-benchmarks" class="btn secondary-btn">📊 BENCHMARKS</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="workspace">
+      <!-- Left Panel: Parameters & Datasets -->
+      <aside id="controls-panel">
+        <div class="panel-section">
+          <h3>DATASET TOPOLOGY</h3>
+          <div class="dataset-grid">
+            <button class="ds-btn active" data-ds="circle">⭕ Circle</button>
+            <button class="ds-btn" data-ds="spiral">🌀 Spiral</button>
+            <button class="ds-btn" data-ds="moons">🌙 Moons</button>
+            <button class="ds-btn" data-ds="xor">✖️ XOR</button>
+            <button class="ds-btn" data-ds="gaussian">🎯 Gaussian</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>HYPERPARAMETERS</h3>
+          <div class="control-row">
+            <label for="select-activation">Activation:</label>
+            <select id="select-activation">
+              <option value="tanh" selected>Tanh (Hyperbolic Tangent)</option>
+              <option value="relu">ReLU (Rectified Linear)</option>
+              <option value="sigmoid">Sigmoid (Logistic)</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label for="slider-lr">Learning Rate (<span id="val-lr">0.05</span>):</label>
+            <input type="range" id="slider-lr" min="0.005" max="0.25" step="0.005" value="0.05">
+          </div>
+
+          <div class="control-row">
+            <label for="slider-noise">Sample Noise (<span id="val-noise">10%</span>):</label>
+            <input type="range" id="slider-noise" min="0" max="30" step="5" value="10">
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>NETWORK ARCHITECTURE</h3>
+          <div class="arch-controls">
+            <div class="arch-tag">Input: [X1, X2]</div>
+            <div class="layer-stepper">
+              <span>Hidden Layers:</span>
+              <button id="btn-layer-sub" class="btn-micro">-</button>
+              <strong id="val-hidden-layers">2</strong>
+              <button id="btn-layer-add" class="btn-micro">+</button>
+            </div>
+            <div class="neurons-summary" id="neurons-summary">Layers: 2 → [6, 6] → 1</div>
+          </div>
+        </div>
+
+        <div class="panel-section telemetry-section">
+          <h3>LIVE TELEMETRY</h3>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-label">EPOCH</span>
+              <span class="stat-val glow-cyan" id="stat-epoch">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">LOSS</span>
+              <span class="stat-val glow-yellow" id="stat-loss">0.2500</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">ACCURACY</span>
+              <span class="stat-val glow-green" id="stat-accuracy">50.0%</span>
+            </div>
+          </div>
+          <div class="loss-sparkline-shell">
+            <canvas id="loss-canvas" height="50"></canvas>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center & Right: Dual Canvas Visualizers -->
+      <section id="visualizer-stage">
+        <!-- 2D Classification Heatmap -->
+        <div class="viz-card">
+          <div class="viz-header">
+            <h4>2D DECISION BOUNDARY HEATMAP</h4>
+            <span class="legend">
+              <span class="dot dot-cyan"></span> Class 0 (Cyan)
+              <span class="dot dot-orange"></span> Class 1 (Orange)
+            </span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="heatmap-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Synapse & Weight Graph -->
+        <div class="viz-card">
+          <div class="viz-header">
+            <h4>SYNAPTIC WEIGHT GRAPH</h4>
+            <span class="legend">Thickness: Weight magnitude | Color: +/-</span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="network-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Benchmarks Modal -->
+    <div id="modal-benchmarks" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>NEURAL ARCHITECTURE BENCHMARKS</h2>
+          <button id="btn-close-benchmarks" class="btn-close">×</button>
+        </div>
+        <p class="bench-sub">Server-side convergence speed comparison on non-linear dataset:</p>
+        <div id="benchmarks-table-shell">
+          <div class="loading-spinner">Loading benchmark telemetry...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="neural.js"></script>
+</body>
+</html>
